@@ -1,82 +1,50 @@
 +++
 date = '2025-09-22T20:24:11+02:00'
 draft = false
-title = '4. Úkol'
+title = '3D Scanning of a Printed Chair'
+kicker = 'Project 04 · 3D scanning · Reverse engineering'
+lead = 'Digitising a 3D-printed chair with a laser scanner and processing the mesh in GOM Inspect.'
 tags = [
-    "Skener",
-    "Reversengineering",
+    "3D scanning",
+    "Reverse engineering",
 ]
 +++
 
-<div style="max-width: 900px; margin: 0 auto; text-align: justify; line-height: 1.7;">
+For this assignment, I used a *Simscam* laser scanner to digitise a 3D-printed chair. I did not prepare the surface before scanning, as it was not very glossy and the scan worked reliably even without matting.
 
-<h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: #ffffff;">
-  Skenerování 3D vytištěné židle
-</h2>
+To ensure accurate alignment and registration of the scans, I stuck reference markers (dots) on the chair and placed control cubes (references) around the object. In the scanner software, I then set the resolution and exposure time: **a resolution of 1 mm** and **an exposure time of 1 ms**. These two values were key to achieving a good balance between capture quality and scanning speed.
 
-<p>
-Pro tento úkol jsem použil laserový skener <em>Simscam</em> k digitalizaci 3D vytištěné židle. 
-Povrch před skenováním jsem nepřipravil, protože nebyl příliš lesklý a sken probíhal spolehlivě i bez matování.
-</p>
+After scanning, I exported the data in `.stl` format and opened it in *GOM Inspect* for further processing. In GOM, I carried out the following steps:
 
-<p>
-Pro zajištění přesného zarovnání a registrování skenů jsem na židli přilepil lokalizační body (tečky) a kolem objektu rozložil kontrolní kostičky (reference). 
-Následně jsem v softwaru skeneru nastavil rozlišení a expoziční čas: 
-<strong>rozlišení 1 mm</strong> a <strong>expoziční čas 1 ms</strong>. 
-Tyto dvě hodnoty byly klíčové pro dosažení vyvážené kvality záznamu a rychlosti snímání.
-</p>
+- removed the holes caused by the reference dots,
+- edited and cleaned the mesh (reduced noise, filled in missing surfaces),
+- checked the integrity of the mesh and optimised the triangles for accurate measurement.
 
-<p>
-Po dokončení skenování jsem data exportoval ve formátu <code>.stl</code> a otevřel je v programu <em>GOM Inspect</em> pro další zpracování. 
-V GOM jsem provedl následující kroky:
-</p>
+Finally, in GOM Inspect I measured several key parameters: the **largest dimension** of the model, **an arbitrarily chosen dimension** (to check printing accuracy) and the **surface area**. These measurements confirmed the reliability of the digitisation and made it possible to compare the resulting STL file with the original CAD model and the actual print.
 
-<ul style="margin-left: 20px;">
-  <li>odstranil díry způsobené nalepenými tečkami,</li>
-  <li>upravil a vyčistil mesh (redukoval šum, doplnil chybějící plochy),</li>
-  <li>provedl kontrolu integrity sítě a optimalizaci trojúhelníků pro přesné měření.</li>
-</ul>
+<figure>
+  <img src="/267993_ZPC_25/images/Zidlepriprava.jpg" alt="Chair prepared for scanning">
+  <figcaption><b>Fig. 1</b> — Chair prepared for scanning</figcaption>
+</figure>
 
-<p>
-Nakonec jsem v GOM Inspect změřil několik klíčových parametrů: 
-<strong>největší rozměr</strong> modelu, <strong>libovolný zvolený rozměr</strong> (pro kontrolu přesnosti tisku) 
-a <strong>obsah povrchu</strong>. Tato měření potvrdila věrohodnost digitalizace 
-a umožnila porovnat výsledný STL soubor s původním CAD modelem a skutečným tiskem.
-</p>
+<figure>
+  <img src="/267993_ZPC_25/images/Rozliseni.jpg" alt="Resolution and exposure">
+  <figcaption><b>Fig. 2</b> — Resolution and exposure settings</figcaption>
+</figure>
 
-<div style="text-align: center; margin-top: 2rem;">
+<figure>
+  <img src="/267993_ZPC_25/images/Neupraveny.png" alt="Unprocessed model after scanning">
+  <figcaption><b>Fig. 3</b> — Unprocessed model after scanning</figcaption>
+</figure>
 
-  <div style="display: inline-block; margin: 15px;">
-    <img src="/267993_ZPC_25/images/Zidlepriprava.jpg" alt="Židle připravená na skenování" style="width: 100%; max-width: 600px; border-radius: 10px; display: block; margin: 0 auto;">
-    <p style="transform: skewX(-10deg);">Obr. 1 – Židle připravená na skenování</p>
-  </div>
+<figure>
+  <img src="/267993_ZPC_25/images/Upraveny.png" alt="Processed model">
+  <figcaption><b>Fig. 4</b> — Model after cleaning</figcaption>
+</figure>
 
-  <div style="display: inline-block; margin: 15px;">
-    <img src="/267993_ZPC_25/images/Rozliseni.jpg" alt="Rozlišení a expozice" style="width: 100%; max-width: 600px; border-radius: 10px; display: block; margin: 0 auto;">
-    <p style="transform: skewX(-10deg);">Obr. 2 – Rozlišení a expozice</p>
-  </div>
+<figure>
+  <img src="/267993_ZPC_25/images/Rozmery.png" alt="Dimensions and surface">
+  <figcaption><b>Fig. 5</b> — Analysis of dimensions and surface area</figcaption>
+</figure>
 
-  <div style="display: inline-block; margin: 15px;">
-    <img src="/267993_ZPC_25/images/Neupraveny.png" alt="Neupravený model po skenování" style="width: 100%; max-width: 600px; border-radius: 10px; display: block; margin: 0 auto;">
-    <p style="transform: skewX(-10deg);">Obr. 3 – Neupravený model po skenování</p>
-  </div>
-
-  <div style="display: inline-block; margin: 15px;">
-    <img src="/267993_ZPC_25/images/Upraveny.png" alt="Upravený model" style="width: 100%; max-width: 600px; border-radius: 10px; display: block; margin: 0 auto;">
-    <p style="transform: skewX(-10deg);">Obr. 4 – Upravený model po čištění</p>
-  </div>
-
-  <div style="display: inline-block; margin: 15px;">
-    <img src="/267993_ZPC_25/images/Rozmery.png" alt="Rozměry a povrch" style="width: 100%; max-width: 600px; border-radius: 10px; display: block; margin: 0 auto;">
-    <p style="transform: skewX(-10deg);">Obr. 5 – Analýza rozměrů a povrchu</p>
-  </div>
-
-</div>
-
-<p>
-Celý proces skenování a následné úpravy mi umožnil pochopit principy <em>reverzního inženýrství</em> 
-a význam přesného 3D snímání pro porovnávání fyzických objektů s digitálními modely. 
-Tento úkol mi ukázal, jak lze kombinovat 3D tisk a skenování pro efektivní kontrolu kvality a zpětné modelování.
-</p>
-
-</div>
+The whole process of scanning and post-processing helped me understand the principles of *reverse engineering* and the importance of accurate 3D capture for comparing physical objects with digital models. This assignment showed me how 3D printing and scanning can be combined for effective quality control and reverse modelling.

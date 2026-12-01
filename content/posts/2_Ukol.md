@@ -1,84 +1,49 @@
 +++
 date = '2025-09-22T20:24:11+02:00'
 draft = false
-title = '2. Úkol — Japonský dům z kartonu'
+title = 'Laser-Cut Japanese House'
+kicker = 'Project 02 · 2D design · Laser cutting'
+lead = 'A cardboard model of a traditional Japanese house, designed in Autodesk Inventor and assembled without glue.'
 tags = [
-    "Karton",
+    "Cardboard",
     "Japan",
-    "3D modelovani",
+    "3D modelling",
     "Laser cutting"
 ]
 +++
 
-<h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: #ffffff;">
-  2D grafika a řezání — Japonský dům
-</h2>
+This assignment focused on combining traditional architecture with modern manufacturing technology. The goal I chose was to create a **model of a traditional Japanese house** from cardboard that could be cut with a laser and then assembled without glue or any other fasteners.
 
-<p style="text-align: justify;">
-  Tento úkol byl zaměřen na spojení tradiční architektury s moderní technologií výroby. 
-  Mnou zvoleným cílem bylo vytvořit <strong>model tradičního japonského domu</strong> z kartonu, který by bylo možné vyřezat pomocí laseru 
-  a následně sestavit bez použití lepidla nebo dalších spojovacích prostředků.
-</p>
+I created the model in *Autodesk Inventor*, carefully designing each part so that it would fit together precisely. I then exported it to **DXF** format using *AutoCAD* and adjusted the contours for accurate laser cutting.
 
-<p style="text-align: justify;">
-  Model jsem vytvořil v programu <em>Autodesk Inventor</em>, kde jsem pečlivě navrhl každou část tak, 
-  aby do sebe přesně zapadla. Následně jsem jej exportoval do formátu <strong>DXF</strong> pomocí <em>AutoCADu</em> 
-  a upravil kontury pro přesné řezání laserem.
-</p>
+In the design, I used **5 mm openings** that allowed the joints to snap firmly into place without gluing. As a result, the structure holds together securely and can also be easily disassembled. The biggest challenge was designing the roof attachment system, which needed to be stable while still allowing simple assembly. On the base plate, I added *a small stone* as a symbolic element of a Japanese garden, which gives the model character and authenticity.
 
-<p style="text-align: justify;">
-  Během návrhu jsem použil <strong>5 mm otvory</strong>, které umožnily pevné zacvaknutí zámečků bez nutnosti lepení. 
-  Díky tomu konstrukce drží pevně a zároveň je snadno rozebíratelná. 
-  Největší výzvou byl návrh systému uchycení střechy, který měl být stabilní, ale zároveň umožnit jednoduchou montáž. 
-  Na základní desku jsem přidal <em>malý kamínek</em> jako symbolický prvek japonské zahrady, 
-  který dodává modelu charakter a autentičnost.
-</p>
+<figure>
+  <img src="/267993_ZPC_25/images/SestavaDum.png" alt="Assembly of the house">
+  <figcaption><b>Fig. 1</b> — 3D assembly of the Japanese house in Inventor</figcaption>
+</figure>
 
-<div style="text-align: center; margin-top: 2rem;">
-  <figure style="margin: 20px auto; max-width: 650px;">
-    <img src="/267993_ZPC_25/images/SestavaDum.png" alt="Sestava domu" 
-         style="width: 100%; border-radius: 10px; box-shadow: 0 0 15px rgba(255,255,255,0.1);">
-    <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #b0b0b0;">
-      Obr. 1 — 3D sestava japonského domu v programu Inventor
-    </figcaption>
-  </figure>
+<figure>
+  <img src="/267993_ZPC_25/images/Strecha.png" alt="Roof system">
+  <figcaption><b>Fig. 2</b> — Roof attachment system without glue</figcaption>
+</figure>
 
-  <figure style="margin: 20px auto; max-width: 650px;">
-    <img src="/267993_ZPC_25/images/Strecha.png" alt="Systém střechy" 
-         style="width: 100%; border-radius: 10px; box-shadow: 0 0 15px rgba(255,255,255,0.1);">
-    <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #b0b0b0;">
-      Obr. 2 — Systém uchycení střechy bez použití lepidla
-    </figcaption>
-  </figure>
+<figure>
+  <img src="/267993_ZPC_25/images/Rezani.jpg" alt="Cutting the parts">
+  <figcaption><b>Fig. 3</b> — Laser cutting of the parts</figcaption>
+</figure>
 
-  <figure style="margin: 20px auto; max-width: 650px;">
-    <img src="/267993_ZPC_25/images/Rezani.jpg" alt="Řezání dílů" 
-         style="width: 100%; border-radius: 10px; box-shadow: 0 0 15px rgba(255,255,255,0.1);">
-    <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #b0b0b0;">
-      Obr. 3 — Proces řezání dílů na laseru
-    </figcaption>
-  </figure>
+<figure>
+  <img src="/267993_ZPC_25/images/Sestaveni.jpg" alt="Assembled model">
+  <figcaption><b>Fig. 4</b> — Final assembled cardboard house</figcaption>
+</figure>
 
-  <figure style="margin: 20px auto; max-width: 650px;">
-    <img src="/267993_ZPC_25/images/Sestaveni.jpg" alt="Sestavený model" 
-         style="width: 100%; border-radius: 10px; box-shadow: 0 0 15px rgba(255,255,255,0.1);">
-    <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #b0b0b0;">
-      Obr. 4 — Finální sestavený dům z kartonu
-    </figcaption>
-  </figure>
+<figure>
+  <video controls muted playsinline preload="metadata">
+    <source src="/267993_ZPC_25/videos/Videosestavy.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+  <figcaption><b>Video 1</b> — Assembly of the Japanese house model</figcaption>
+</figure>
 
-  <div style="display: inline-block; margin: 15px;">
-    <video controls muted playsinline preload="metadata" style="width:100%; max-width:600px; height:auto; border-radius:10px; display:block; margin:0 auto;">
-      <source src="/267993_ZPC_25/videos/Videosestavy.mp4" type="video/mp4">
-      Váš prohlížeč nepodporuje přehrávání videa.
-    </video>
-    <p style="transform: skewX(-10deg);">Video 1 – Sestavení modelu japonského domu</p>
-  </div>
-</div>
-
-<p style="margin-top: 2rem; text-align: justify;">
-  Tento projekt mi přinesl cenné zkušenosti s kombinací <em>CAD modelování</em> a <em>digitální výroby</em>. 
-  Vyzkoušel jsem si nejen navrhování funkčních spojů, ale také optimalizaci dílů pro laserové řezání. 
-  Výsledkem je esteticky čistý a konstrukčně stabilní model, který dobře reprezentuje principy japonského minimalismu 
-  a precizní řemeslné práce.
-</p>
+This project gave me valuable experience in combining *CAD modelling* with *digital fabrication*. I tried out not only designing functional joints, but also optimising parts for laser cutting. The result is an aesthetically clean and structurally stable model that represents the principles of Japanese minimalism and precise craftsmanship.

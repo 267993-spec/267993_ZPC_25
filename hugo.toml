@@ -1,13 +1,22 @@
 baseURL = "https://267993-spec.github.io/267993_ZPC_25/"
-languageCode = 'en-us'
-title = 'ZPC-Jak vytvořit (téměř) cokoliv'
+languageCode = 'en-gb'
+title = 'Matyáš Vobořil'
 theme = 'hugo-bearblog'
+
+[params]
+  subtitle = "Engineering Design · Brno University of Technology"
+  description = "Engineering portfolio of Matyáš Vobořil, Engineering Design student at the Faculty of Mechanical Engineering, Brno University of Technology. CAD, digital fabrication, 3D scanning, electronics and a self-tuning electric ukulele."
+  hideMadeWithLine = true
 
 [menu]
   [[menu.main]]
-    name = "Domů"
+    name = "Home"
     url = "https://267993-spec.github.io/267993_ZPC_25/"
     weight = 1
- 
+
 [markup.goldmark.renderer]
 unsafe = true
+
+[markup.highlight]
+  style = "github-dark"
+  noClasses = true

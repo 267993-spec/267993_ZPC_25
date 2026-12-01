@@ -1,67 +1,92 @@
 {{ define "main" }}
-  <html lang="cs">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vítejte na mém webu</title>
-</head>
-<body>
-  <h1>Vítejte na mém webu!</h1>
-  <p style="text-align: justify;">
-    Vítejte na mém osobním portfoliu, kde zkoumám svět tvorby a inovací – od digitálního návrhu až po fyzickou realizaci. Tento projekt je věnován principům a experimentům z kurzu <em>How to Make (Almost) Anything</em>, kde spojuji kreativitu s technickými dovednostmi a objevím, jak se myšlenky mění v reálné objekty. Prozkoumejte moje projekty, zjistěte, jak vznikají, a inspirujte se procesem, který stojí za každým návrhem.
+<section class="hero">
+  <p class="eyebrow">Engineering portfolio</p>
+  <h1>Hi, I'm Matyáš Vobořil.</h1>
+  <p class="lead">
+    I am an Engineering Design student at the Faculty of Mechanical Engineering, Brno University of Technology.
+    This portfolio documents my projects from digital design to physical realisation: CAD, laser cutting, 3D printing,
+    3D scanning, electronics and embedded programming. Most of them were created in the course
+    <em>How to Make (Almost) Anything</em>, where I combine creativity with technical skills and turn ideas into real objects.
+    Explore the projects, see how they came to life, and follow the process behind every design.
   </p>
-  <ul>
-    <li><a href="{{ "posts/o_mne" | relURL }}">O mně</a></li>
-    
-  </ul>
-  <hr>
-  <h1>Tvorba webu</h1>
-  <p style="text-align: justify;">
-    Úkolem bylo vytvořit vlastní webové stránky, které dokumentují postup a výsledky práce v rámci kurzu How to Make (Almost) Anything. Web má úvodní stránku, sekci „O mně“ a jednotlivé příspěvky k dílčím úkolům i k finálnímu projektu, přičemž každý příspěvek popisuje použitý postup, řešení úkolu a dosažené výsledky.
-  </p>
-   <ul>
-    <li><a href="{{ "posts/1_ukol" | relURL }}">1. Úkol</a></li>
-   </ul>
-   <hr>
-   <h1>2D grafika a řezání</h1>
-   <p style="text-align: justify;">
-   Vytvořil jsem 3D model tradičního japonského domu v programu Autodesk Inventor. Model jsem následně převedl do DXF, vyřezal z kartonu a ručně složil. Díky 5mm otvorům do sebe zámečky přesně zapadly a zajímavým detailem je systém upevnění střechy a malý kamínek na podstavci.
-   </p>
-   <ul>
-    <li><a href="{{ "posts/2_ukol" | relURL }}">2. Úkol</a></li>
-    </ul>
-    <hr>
-    <h1>3D modelování a tisk</h1>
-    <p style="text-align: justify;">
-      Navrhl a vytiskl jsem 3D model vačkového mechanismu s rybou a ledním medvědem. Dvě vačky zajišťují plynulý pohyb obou postav. Největší výzvou bylo vejít se do limitu 100 g a vyřešit omezený prostor uvnitř mechanismu, ale výsledkem je plně funkční prototyp.
+  <div class="hero-links">
+    <a class="btn" href="{{ "posts/o_mne/" | relURL }}">About me</a>
+    <a class="btn btn-ghost" href="{{ "posts/individualni_projekt/" | relURL }}">Featured: Self-tuning ukulele →</a>
+  </div>
+</section>
+
+<h2 class="section-title">Projects</h2>
+
+<div class="cards">
+
+  <article class="card">
+    <p class="eyebrow">01 · Web development</p>
+    <h3><a href="{{ "posts/1_ukol/" | relURL }}">Building This Website</a></h3>
+    <p>
+      The task was to build my own website documenting the process and results of my work in the course
+      How to Make (Almost) Anything. The site has a home page, an About section and individual posts for each
+      assignment and for the final project, each describing the approach, the solution and the results.
     </p>
-    <ul>
-    <li><a href="{{ "posts/3_ukol" | relURL }}">3. Úkol</a></li>
-    </ul>
-    <hr>
-    <h1>Skenování</h1>
-    <p style="text-align: justify;">
-      Pomocí laserového skeneru Simscam jsem naskenoval 3D vytištěnou židli bez potřeby povrchové úpravy. Nastavil jsem rozlišení 1 mm a expoziční čas 1 ms, což zajistilo kvalitní záznam. Data jsem exportoval do .stl, upravil v GOM Inspectu a doplnil mesh o chybějící části. Nakonec jsem změřil největší rozměr, libovolný rozměr a obsah povrchu modelu.
+    <a class="card-link" href="{{ "posts/1_ukol/" | relURL }}">Read the project →</a>
+  </article>
+
+  <article class="card">
+    <p class="eyebrow">02 · 2D design · Laser cutting</p>
+    <h3><a href="{{ "posts/2_ukol/" | relURL }}">Laser-Cut Japanese House</a></h3>
+    <p>
+      I created a 3D model of a traditional Japanese house in Autodesk Inventor. I then converted the model to DXF,
+      laser-cut it from cardboard and assembled it by hand. Thanks to 5 mm openings, the snap joints fit together precisely,
+      and interesting details include the roof attachment system and a small stone on the base.
     </p>
-    <ul>
-    <li><a href="{{ "posts/4_ukol" | relURL }}">4. Úkol</a></li>
-    </ul>
-    <hr>
-    <h1>Elektronický obvod s mikrokontrolérem</h1>
-    <p style="text-align: justify;">
-    V rámci miniprojektu z elektrotechniky jsem navrhl a sestavil funkční MP3 přehrávač založený na mikrokontroleru Arduino Uno. Obvod využívá bzučák k přehrávání pěti uložených melodií a tři tlačítka pro ovládání přehrávání, přepínání skladeb a návrat na předchozí skladbu. Stav přehrávače je indikován pěti LED diodami s odpory 510 Ω, které signalizují aktuálně zvolenou melodii.
+    <a class="card-link" href="{{ "posts/2_ukol/" | relURL }}">Read the project →</a>
+  </article>
+
+  <article class="card">
+    <p class="eyebrow">03 · CAD · 3D printing</p>
+    <h3><a href="{{ "posts/3_ukol/" | relURL }}">Cam Mechanism: Polar Bear and Fish</a></h3>
+    <p>
+      I designed and 3D-printed a cam mechanism with a fish and a polar bear. Two cams drive both figures smoothly.
+      The biggest challenges were staying within the 100 g limit and the limited space inside the mechanism,
+      but the result is a fully functional prototype.
     </p>
-    <ul>
-    <li><a href="{{ "posts/5_ukol" | relURL }}">5. Úkol</a></li>
-        </ul>
-    <hr>
-    <h1>Individuální projekt</h1>
-    <p style="text-align: justify;"></p>
-    Tento projekt se zabývá návrhem a realizací samoladícího elektrického ukulele, které integruje mechanický ladicí systém, elektroniku a embedded software do jednoho kompaktního nástroje. Cílem bylo vytvořit funkční prototyp schopný automatického ladění strun na základě detekce jejich frekvence, a to s minimálním zásahem uživatele. Projekt vznikl iterativním vývojem zahrnujícím návrh mechaniky, elektroniky, algoritmu ladění i uživatelského rozhraní a slouží jako experimentální propojení hudby, strojního inženýrství a digitální výroby.
+    <a class="card-link" href="{{ "posts/3_ukol/" | relURL }}">Read the project →</a>
+  </article>
+
+  <article class="card">
+    <p class="eyebrow">04 · 3D scanning · Reverse engineering</p>
+    <h3><a href="{{ "posts/4_ukol/" | relURL }}">3D Scanning of a Printed Chair</a></h3>
+    <p>
+      Using a Simscam laser scanner, I scanned a 3D-printed chair without any surface preparation. I set a resolution
+      of 1 mm and an exposure time of 1 ms, which ensured a high-quality capture. I exported the data to .stl,
+      processed it in GOM Inspect and filled in the missing parts of the mesh. Finally, I measured the largest dimension,
+      an arbitrary dimension and the surface area of the model.
     </p>
-    <ul>
-    <li><a href="{{ "posts/individualni_projekt" | relURL }}">Individuální projekt</a></li>
-   </ul>
-</body>
-</html>
+    <a class="card-link" href="{{ "posts/4_ukol/" | relURL }}">Read the project →</a>
+  </article>
+
+  <article class="card">
+    <p class="eyebrow">05 · Electronics · Embedded C++</p>
+    <h3><a href="{{ "posts/5_ukol/" | relURL }}">Arduino MP3 Player</a></h3>
+    <p>
+      As an electronics mini-project, I designed and built a working MP3 player based on an Arduino Uno microcontroller.
+      The circuit uses a buzzer to play five stored melodies and three buttons to control playback, skip to the next track
+      and return to the previous one. Five LEDs with 510 Ω resistors indicate the currently selected melody.
+    </p>
+    <a class="card-link" href="{{ "posts/5_ukol/" | relURL }}">Read the project →</a>
+  </article>
+
+  <article class="card card-featured">
+    <p class="eyebrow">06 · Mechatronics · Individual project</p>
+    <h3><a href="{{ "posts/individualni_projekt/" | relURL }}">Self-Tuning Electric Ukulele</a></h3>
+    <p>
+      This project covers the design and build of a self-tuning electric ukulele that integrates a mechanical tuning system,
+      electronics and embedded software into one compact instrument. The goal was a working prototype able to tune its strings
+      automatically by detecting their frequency, with minimal user intervention. The project was developed iteratively,
+      covering the mechanics, electronics, tuning algorithm and user interface, and it serves as an experimental link
+      between music, mechanical engineering and digital fabrication.
+    </p>
+    <a class="card-link" href="{{ "posts/individualni_projekt/" | relURL }}">Read the project →</a>
+  </article>
+
+</div>
 {{ end }}

@@ -1,45 +1,22 @@
 +++
 date = '2025-09-22T20:24:11+02:00'
 draft = false
-title = '1. Úkol'
+title = 'Building This Website'
+kicker = 'Project 01 · Web development'
+lead = 'A static portfolio website built with Hugo and deployed through GitHub Pages.'
 tags = [
     "Hugo",
-    "Konstrukting",
+    "Web development",
 ]
-
 +++
 
-<div style="max-width: 900px; margin: 0 auto; text-align: justify; line-height: 1.7;">
+As part of this mini-project, I built my own website documenting the process and solutions of the individual assignments as well as the final project. The site includes a home page with an overview of the whole portfolio, an *About me* section where I introduce myself and my motivation, and individual posts on each assignment that describe in detail the method, the process and the results. A separate post covers the final project, summarising the entire development process, key findings and examples of the finished solution.
 
-<h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: #ffffff;">
-  Tvorba webu
-</h2>
+Building a website was a completely new experience for me, as I had never worked with a static site generator such as **Hugo**. The biggest challenge was connecting local development with a **GitHub** repository and correctly deploying the site through *GitHub Pages*. Every attempt to publish produced a different error, from images not displaying to broken links to posts. After many changes and tests, I finally managed to deploy the site successfully (on the 15th attempt). In the end, I was thrilled when the website appeared exactly as I had imagined.
 
-<p>
-V rámci tohoto miniprojektu jsem vytvořil vlastní webové stránky, které dokumentují postup a řešení jednotlivých dílčích úkolů i finálního projektu. 
-Web obsahuje úvodní stránku s přehledem celého portfolia, sekci <em>„O mně“</em>, kde představuji sebe a svoji motivaci, 
-a jednotlivé příspěvky k dílčím úkolům, které podrobně popisují použitou metodu, postupy a dosažené výsledky. 
-Součástí webu je také samostatný příspěvek k finálnímu projektu, který shrnuje celý proces tvorby, klíčové poznatky a ukázky realizovaného řešení.
-</p>
+This assignment gave me not only experience with building a website, but also an understanding of version control, working with a repository and a basic grasp of HTML. I will continue to use these skills to build technical portfolios and present further projects.
 
-<p>
-Tvorba webu pro mě byla zcela novou zkušeností, jelikož jsem se dosud nesetkal s konceptem statického generátoru webů, jako je <strong>Hugo</strong>. 
-Největší výzvou bylo propojit lokální vývoj s repozitářem na <strong>GitHubu</strong> a správně nasadit stránku přes <em>GitHub Pages</em>. 
-Každý pokus o publikaci přinesl jinou chybu — od nezobrazování obrázků k nefunkčnosti odkazů na posty. 
-Po mnoha úpravách a testech se mi však podařilo stránku úspěšně nasadit (až na 15. pokus). 
-Nakonec jsem měl obrovskou radost, když se web zobrazil přesně tak, jak jsem si představoval.
-</p>
-
-<p>
-Tento úkol mi přinesl nejen zkušenost s tvorbou webu, ale i pochopení principu verzování, práce s repozitářem a základní orientaci v jazyce HTML. 
-Získané dovednosti budu dále využívat při tvorbě technických portfolií i prezentaci dalších projektů.
-</p>
-
-<div style="text-align: center; margin-top: 2rem;">
-  <div style="display: inline-block; margin: 15px;">
-    <img src="/267993_ZPC_25/images/Fotka_kodu.png" alt="Kód úvodní stránky v HTML" style="width: 100%; max-width: 600px; border-radius: 10px; display: block; margin: 0 auto;">
-    <p style="transform: skewX(-10deg);">Obr. 1 – Kód úvodní stránky v HTML</p>
-  </div>
-</div>
-
-</div>
+<figure>
+  <img src="/267993_ZPC_25/images/Fotka_kodu.png" alt="HTML code of the home page">
+  <figcaption><b>Fig. 1</b> — HTML code of the home page</figcaption>
+</figure>

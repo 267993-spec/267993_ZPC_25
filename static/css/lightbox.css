@@ -50,3 +50,4 @@ main img { cursor: zoom-in; }
 @media (max-width: 480px) {
   .lb-close { width: 34px; height: 34px; font-size: 18px; top: 12px; right: 12px; }
 }
+.lb-img { background: #fff; }
