@@ -1,25 +1,23 @@
 {{ define "main" }}
-{{ if eq .Type "blog" }}{{ if not .Params.menu }}
-<h1>{{ .Title }}</h1>
-<p>
-  <i>
-    <time datetime='{{ .Date.Format "2006-01-02" }}'>
-      {{ .Date.Format (default "02 Jan, 2006" .Site.Params.dateFormat) }}
-    </time>
-  </i>
-</p>
-{{ end }}{{ end }}
-<content>
-  {{ .Content }}
-</content>
+<article class="post">
+  <header class="post-header">
+    {{ if not .Params.menu }}<a class="back-link" href="{{ "" | relURL }}">← All projects</a>{{ end }}
+    {{ with .Params.kicker }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+    {{ with .GetTerms "tags" }}
+    <div class="tags">
+      {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+    </div>
+    {{ end }}
+  </header>
 
-{{ if eq .Type "blog" }}{{ if (.Param "enablePostNavigator")}}
-{{- partial "post_navigator.html" . -}}
-{{ end }}{{ end }}
+  <div class="post-body">
+    {{ .Content }}
+  </div>
 
-<p>
-  {{ range (.GetTerms "tags") }}
-  <a href="{{ .Permalink }}">#{{ .LinkTitle }}</a>
-  {{ end }}
-</p>
+  <footer class="post-footer">
+    <a class="back-link" href="{{ "" | relURL }}">← Back to all projects</a>
+  </footer>
+</article>
 {{ end }}

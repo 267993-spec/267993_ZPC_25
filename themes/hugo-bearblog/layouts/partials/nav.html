@@ -1,3 +1,5 @@
+{{ $page := . }}
 {{ range .Site.Menus.main }}
-<a href="{{ .URL }}">{{ .Name }}</a>
+{{ $active := or ($page.IsMenuCurrent "main" .) (and $page.IsHome (eq .Weight 1)) }}
+<a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
 {{ end }}

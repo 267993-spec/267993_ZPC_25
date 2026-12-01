@@ -1,37 +1,23 @@
 {{ define "main" }}
-<content>
+<section class="listing">
   {{ if .Data.Singular }}
-  <h3 style="margin-bottom:0">Filtering for "{{ .Title }}"</h3>
-  <small>
-    <a href="{{ "blog" | relURL }}">Remove filter</a>
-  </small>
+  <p class="eyebrow">Tag</p>
+  <h1>#{{ .Title }}</h1>
+  <p><a class="back-link" href="{{ "" | relURL }}">← All projects</a></p>
+  {{ else }}
+  <h1>{{ .Title }}</h1>
   {{ end }}
-  <ul class="blog-posts">
+  <ul class="post-list">
     {{ range .Pages }}
-    <li>
-      <span>
-        <i>
-          <time datetime='{{ .Date.Format "2006-01-02" }}'>
-            {{ .Date.Format (default "02 Jan, 2006" .Site.Params.dateFormat) }}
-          </time>
-        </i>
-      </span>
-      <a href="{{ .Permalink }}">{{ .Title }}</a>
-    </li>
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.kicker }}<span>{{ . }}</span>{{ end }}</li>
     {{ else }}
-    <li>
-      No posts yet
-    </li>
+    <li>No posts yet</li>
     {{ end }}
   </ul>
   {{ if not .Data.Singular }}
-  <small>
-    <div>
-      {{ range .Site.Taxonomies.tags }}
-      <a href="{{ .Page.Permalink }}">#{{ .Page.Title }}</a>&nbsp;
-      {{ end }}
-    </div>
-  </small>
+  <div class="tags">
+    {{ range .Site.Taxonomies.tags }}<a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}</a>{{ end }}
+  </div>
   {{ end }}
-</content>
+</section>
 {{ end }}

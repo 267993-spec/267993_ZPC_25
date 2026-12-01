@@ -1,167 +1,158 @@
 +++
 date = '2025-09-22T20:24:11+02:00'
 draft = false
-title = '5. Úkol'
+title = 'Arduino MP3 Player'
+kicker = 'Project 05 · Electronics · Embedded C++'
+lead = 'A simple music player with an Arduino Uno, a buzzer, three buttons and five indicator LEDs.'
 tags = [
     "Arduino",
-    "Elektro",
+    "Electronics",
 ]
 +++
 
-<div style="max-width: 900px; margin: 0 auto; text-align: justify;">
+As an electronics mini-project, I built a simple **MP3 player with an Arduino Uno** and a buzzer. The project plays five well-known melodies: *The Godfather*, *Star Wars*, *Tetris*, *Cantina Band* and *Harry Potter*. Everything is wired on a **breadboard**, which connects three buttons and five LEDs for status indication.
 
-  <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: #ffffff;">Elektronický obvod s mikrokontrolérem</h2>
-  
-  <p>
-  V rámci miniprojektu z elektrotechniky jsem vytvořil jednoduchý <strong>MP3 přehrávač s Arduinem Uno</strong> a bzučákem. Projekt přehrává pět známých melodií: 
-   <em>The Godfather</em>, <em>Star Wars</em>, <em>Tetris</em>, <em>Cantina Band</em> a <em>Harry Potter</em>. 
-  Vše je zapojeno přes <strong>breadboard</strong>, který propojuje tři tlačítka a pět LED diod pro signalizaci.
-  </p>
+## Controls
 
-  <h2>Ovládání</h2>
-  <ul>
-    <li><strong>Tlačítko 1</strong> – přehrát / pozastavit aktuální písničku,</li>
-    <li><strong>Tlačítko 2</strong> – přepnout na další skladbu,</li>
-    <li><strong>Tlačítko 3</strong> – přepnout na předchozí skladbu.</li>
-  </ul>
+- **Button 1** – play / pause the current song,
+- **Button 2** – skip to the next song,
+- **Button 3** – go back to the previous song.
 
-  <p>
-  K Arduino Unu je připojeno <strong>pět modrých LED diod</strong> (piny 5–9) s odpory o hodnotě <strong>510 Ω</strong> (<em>zelená, hnědá, červená, zlatá</em>), 
-  které ukazují, která písnička je právě zvolena.
-  </p>
+**Five blue LEDs** (pins 5–9) with **510 Ω** resistors (*green, brown, red, gold*) are connected to the Arduino Uno and show which song is currently selected.
 
-  <h2>Popis programu</h2>
+## Program description
 
-  <p>
-  Kód byl napsán v prostředí <strong>Arduino IDE</strong> v jazyce C++. Program využívá pole, ve kterých jsou uloženy jednotlivé melodie a jejich délky. 
-  Pomocí funkce <code>tone()</code> se na bzučáku (v mém případě pin 11) generují tóny o různé frekvenci. 
-  Každá melodie je přehrávána v cyklu a uživatel může pomocí tlačítek přepínat mezi skladbami nebo přehrávání pozastavit.
-  </p>
+The code was written in the **Arduino IDE** in C++. The program uses arrays that store the individual melodies and their note durations. The `tone()` function generates tones of different frequencies on the buzzer (pin 11 in my case). Each melody plays in a loop, and the user can switch between songs or pause playback with the buttons.
 
-  <p>
-  Program využívá princip neblokujícího přehrávání – každá nota má svůj čas trvání a Arduino během toho stále reaguje na stisk tlačítek. 
-  LEDky se rozsvítí podle vybrané písničky a funkce <code>nastavitLEDky()</code> zajistí, že vždy svítí pouze ta správná.
-  </p>
+The program uses non-blocking playback: each note has its own duration, and the Arduino keeps responding to button presses in the meantime. The LEDs light up according to the selected song, and the `nastavitLEDky()` function makes sure that only the correct one is on.
 
-  <h2>Popis logických funkcí a podmínek v Arduino kódu</h2>
+## Logic functions and conditions in the Arduino code
 
-  <p>
-  Tento program ovládá jednoduchý MP3 přehrávač založený na Arduinu. Pomocí tří tlačítek, pěti LED diod a bzučáku umožňuje přehrávat různé melodie. 
-  Kód je napsán tak, aby běžel neblokujícím způsobem – používá časovač <code>millis()</code> místo <code>delay()</code>, takže může reagovat na stisk tlačítek i během přehrávání.
-  </p>
+This program controls a simple Arduino-based MP3 player. Using three buttons, five LEDs and a buzzer, it can play different melodies. The code is written to run in a non-blocking way: it uses the `millis()` timer instead of `delay()`, so it can react to button presses even during playback.
 
-  <h3>Hlavní proměnné</h3>
+### Main variables
 
-  <pre><code>const int bzučák = 11;
+```cpp
+const int bzučák = 11;
 const int tlacitkoDalsi = 3;
 const int tlacitkoPredchozi = 4;
 const int tlacitkoPrehrat = 2;
-const int ledky[5] = {5, 6, 7, 8, 9};</code></pre>
+const int ledky[5] = {5, 6, 7, 8, 9};
+```
 
-  <p>
-  Piny jsou nastaveny tak, aby tlačítka fungovala s interním pull-up rezistorem (<code>INPUT_PULLUP</code>), 
-  takže logická nula (LOW) znamená stisk.
-  </p>
+The pins are configured so that the buttons use the internal pull-up resistor (`INPUT_PULLUP`), so a logical zero (LOW) means a press.
 
-  <h3>Funkce <code>delkaNoty()</code></h3>
+### Function `delkaNoty()` (note duration)
 
-  <pre><code>if (hodnota > 0) return celaNota / hodnota;
-else return celaNota / abs(hodnota) * 1.5;</code></pre>
+```cpp
+if (hodnota > 0) return celaNota / hodnota;
+else return celaNota / abs(hodnota) * 1.5;
+```
 
-  <ul>
-    <li>Pokud je hodnota kladná, jde o běžnou notu.</li>
-    <li>Pokud je záporná, jedná se o tečkovanou notu (prodlouženou o polovinu).</li>
-  </ul>
+- If the value is positive, it is a regular note.
+- If it is negative, it is a dotted note (extended by half).
 
-  <h3>Funkce <code>nastavitLEDky()</code></h3>
+### Function `nastavitLEDky()` (set LEDs)
 
-  <pre><code>for (int i = 0; i < 5; i++) {
+```cpp
+for (int i = 0; i < 5; i++) {
   digitalWrite(ledky[i], i == aktualniPisnicka ? HIGH : LOW);
-}</code></pre>
+}
+```
 
-  <p>Ternární operátor <code>? :</code> zajišťuje, že svítí právě ta LED, která odpovídá aktuální skladbě.</p>
+The ternary operator `? :` ensures that only the LED corresponding to the current song is lit.
 
-  <h3>Funkce <code>prehratNotu()</code></h3>
+### Function `prehratNotu()` (play note)
 
-  <pre><code>if (aktualniNota >= delka) aktualniNota = 0;
+```cpp
+if (aktualniNota >= delka) aktualniNota = 0;
 if (ted - casZacatkuNoty >= trvani) {
   aktualniNota++;
   casZacatkuNoty = ted;
   if (melodie[aktualniNota] == PAUZA) noTone(bzučák);
   else tone(bzučák, melodie[aktualniNota]);
-}</code></pre>
+}
+```
 
-  <ul>
-    <li>První <code>if</code> zajišťuje návrat na začátek po konci melodie.</li>
-    <li>Druhý sleduje, zda uplynul čas noty – pokud ano, posune se na další.</li>
-    <li>Vnořený <code>if</code> vypne tón při pauze nebo přehraje další frekvenci.</li>
-  </ul>
+- The first `if` returns to the beginning when the melody ends.
+- The second checks whether the note's time has elapsed; if so, it moves on to the next note.
+- The nested `if` turns the tone off during a rest or plays the next frequency.
 
-  <h3>Reakce na tlačítka</h3>
+### Button handling
 
-  <h4>Play / Pause</h4>
-  <pre><code>if (posledniPrehrat == HIGH && prehratNow == LOW)
-  prehravaSe = !prehravaSe;</code></pre>
+#### Play / Pause
 
-  <h4>Další písnička</h4>
-  <pre><code>if (posledniDalsi == HIGH && dalsiNow == LOW) {
+```cpp
+if (posledniPrehrat == HIGH && prehratNow == LOW)
+  prehravaSe = !prehravaSe;
+```
+
+#### Next song
+
+```cpp
+if (posledniDalsi == HIGH && dalsiNow == LOW) {
   aktualniPisnicka = (aktualniPisnicka + 1) % 5;
   aktualniNota = 0;
   nastavitLEDky();
-}</code></pre>
+}
+```
 
-  <h4>Předchozí písnička</h4>
-  <pre><code>if (posledniPredchozi == HIGH && predchoziNow == LOW) {
+#### Previous song
+
+```cpp
+if (posledniPredchozi == HIGH && predchoziNow == LOW) {
   aktualniPisnicka = (aktualniPisnicka == 0) ? 4 : aktualniPisnicka - 1;
   aktualniNota = 0;
   nastavitLEDky();
-}</code></pre>
+}
+```
 
-  <h4>Přehrávání / Pauza</h4>
-  <pre><code>if (prehravaSe) prehratNotu();
-else noTone(bzučák);</code></pre>
+#### Playing / Paused
 
-  <h3>Souhrn logických funkcí</h3>
+```cpp
+if (prehravaSe) prehratNotu();
+else noTone(bzučák);
+```
 
-  <table style="width:100%; border-collapse:collapse; text-align:left;" border="1" cellpadding="5">
-    <tr><th>Podmínka / Funkce</th><th>Účel</th><th>Popis logiky</th></tr>
-    <tr><td><code>if (hodnota > 0)</code></td><td>Délka noty</td><td>Rozlišuje běžnou a tečkovanou notu</td></tr>
-    <tr><td><code>if (aktualniNota >= delka)</code></td><td>Přehrávání</td><td>Vrací se na začátek melodie</td></tr>
-    <tr><td><code>if (ted - casZacatkuNoty >= trvani)</code></td><td>Časování not</td><td>Určuje, kdy přejít na další tón</td></tr>
-    <tr><td><code>if (melodie[aktualniNota] == PAUZA)</code></td><td>Zvuk</td><td>Přehraje ticho místo tónu</td></tr>
-    <tr><td><code>if (posledniPrehrat == HIGH && prehratNow == LOW)</code></td><td>Tlačítko PLAY</td><td>Přepínání přehrávání / pauzy</td></tr>
-    <tr><td><code>if (posledniDalsi == HIGH && dalsiNow == LOW)</code></td><td>Tlačítko NEXT</td><td>Přechod na další skladbu</td></tr>
-    <tr><td><code>if (posledniPredchozi == HIGH && predchoziNow == LOW)</code></td><td>Tlačítko BACK</td><td>Přechod na předchozí skladbu</td></tr>
-    <tr><td><code>if (prehravaSe)</code></td><td>Hlavní stav</td><td>Rozhoduje, zda se přehrává, nebo ne</td></tr>
-  </table>
+### Summary of the logic
 
-<div style="text-align: center; margin-top: 2rem;">
-    <div style="display: inline-block; margin: 10px;">
-      <img src="/267993_ZPC_25/images/OBVOD.png" alt="Náhled obvodu v Tinkercadu" style="width: 100%; max-width: 600px; border-radius: 10px;">
-      <p style="transform: skewX(-10deg);">Obr. 1 Sestava MP3 obvodu z vrchu (kondenzátor je jako bružák)</p>
-    </div>
-
-  <div style="text-align: center; margin-top: 2rem;">
-    <div style="display: inline-block; margin: 10px;">
-      <img src="/267993_ZPC_25/images/Obvod1.jpg" alt="Náhled obvodu" style="width: 100%; max-width: 600px; border-radius: 10px;">
-      <p style="transform: skewX(-10deg);">Obr. 2 Sestava MP3 obvodu z vrchu</p>
-    </div>
-
-<div style="display: inline-block; margin: 10px;">
-      <img src="/267993_ZPC_25/images/Obvod2.jpg" alt="Pohled zepředu" style="width: 100%; max-width: 600px; border-radius: 10px;">
-      <p style="transform: skewX(-10deg);">Obr. 3 MP3 obvod zepředu</p>
-    </div>
-
-<div style="display: inline-block; margin: 10px;">
-      <video controls muted style="width: 100%; max-width: 600px; border-radius: 10px;">
-        <source src="/267993_ZPC_25/videos/VideoObvodu.mp4" type="video/mp4">
-        Váš prohlížeč nepodporuje přehrávání videa.
-      </video>
-      <p style="transform: skewX(-10deg);">Video 1 Ukázka funkčnosti MP3 obvodu</p>
-    </div>
-  </div>
+<div class="table-wrap">
+<table>
+  <tr><th>Condition / function</th><th>Purpose</th><th>Logic</th></tr>
+  <tr><td><code>if (hodnota > 0)</code></td><td>Note duration</td><td>Distinguishes regular and dotted notes</td></tr>
+  <tr><td><code>if (aktualniNota >= delka)</code></td><td>Playback</td><td>Returns to the start of the melody</td></tr>
+  <tr><td><code>if (ted - casZacatkuNoty >= trvani)</code></td><td>Note timing</td><td>Decides when to move to the next tone</td></tr>
+  <tr><td><code>if (melodie[aktualniNota] == PAUZA)</code></td><td>Sound</td><td>Plays silence instead of a tone</td></tr>
+  <tr><td><code>if (posledniPrehrat == HIGH && prehratNow == LOW)</code></td><td>PLAY button</td><td>Toggles playback / pause</td></tr>
+  <tr><td><code>if (posledniDalsi == HIGH && dalsiNow == LOW)</code></td><td>NEXT button</td><td>Moves to the next song</td></tr>
+  <tr><td><code>if (posledniPredchozi == HIGH && predchoziNow == LOW)</code></td><td>BACK button</td><td>Moves to the previous song</td></tr>
+  <tr><td><code>if (prehravaSe)</code></td><td>Main state</td><td>Decides whether playback is running</td></tr>
+</table>
 </div>
 
-<div style="max-width: 800px; margin: 2rem auto; text-align:left;">
-  {{< codewindow file="assets/code/Miniprojekt.ino" >}}
-</div>
+<figure>
+  <img src="/267993_ZPC_25/images/OBVOD.png" alt="Circuit preview in Tinkercad">
+  <figcaption><b>Fig. 1</b> — Top view of the MP3 circuit (the capacitor represents the buzzer)</figcaption>
+</figure>
+
+<figure>
+  <img src="/267993_ZPC_25/images/Obvod1.jpg" alt="Circuit from above">
+  <figcaption><b>Fig. 2</b> — The MP3 circuit from above</figcaption>
+</figure>
+
+<figure>
+  <img src="/267993_ZPC_25/images/Obvod2.jpg" alt="Front view">
+  <figcaption><b>Fig. 3</b> — The MP3 circuit from the front</figcaption>
+</figure>
+
+<figure>
+  <video controls muted playsinline preload="metadata">
+    <source src="/267993_ZPC_25/videos/VideoObvodu.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+  <figcaption><b>Video 1</b> — The MP3 circuit in operation</figcaption>
+</figure>
+
+## Full source code
+
+{{< codewindow file="assets/code/Miniprojekt.ino" >}}
