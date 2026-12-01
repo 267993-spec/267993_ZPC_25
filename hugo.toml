@@ -4,7 +4,7 @@ title = 'Matyáš Vobořil'
 theme = 'hugo-bearblog'
 
 [params]
-  subtitle = "Engineering Design · Brno University of Technology"
+  subtitle = "Mechanical Engineering Design · Brno University of Technology"
   description = "Engineering portfolio of Matyáš Vobořil, Engineering Design student at the Faculty of Mechanical Engineering, Brno University of Technology. CAD, digital fabrication, 3D scanning, electronics and a self-tuning electric ukulele."
   hideMadeWithLine = true
 

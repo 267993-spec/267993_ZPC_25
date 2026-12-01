@@ -1,6 +1,6 @@
 <style>
   :root {
-    --width: 760px;
+    --width: 840px;
     --font-main: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --bg: #fafaf9;
@@ -144,7 +144,7 @@
   .card h3 a { color: var(--heading); }
   .card p { font-size: .97rem; margin-bottom: .9rem; }
   .card .eyebrow { margin-bottom: .4rem; }
-  .card-link { font-weight: 600; font-size: .92rem; }
+  .card-link { font-weight: 600; font-size: .92rem; color: var(--accent); }
   .card-featured { border-left: 4px solid var(--accent); }
 
   /* ---------- Post ---------- */
@@ -251,4 +251,63 @@
     .pair { grid-template-columns: 1fr; }
     .pair span { transform: rotate(90deg); }
   }
+  /* ---------- Home: feature & image cards ---------- */
+  .section-title { margin-top: 3rem; }
+  .hero + .section-title { margin-top: 0; }
+  .section-note { font-size: .95rem; color: var(--muted); margin: -.4rem 0 1.2rem; }
+  a.feature, a.card { display: block; color: inherit; }
+  a.feature:hover, a.card:hover { text-decoration: none; }
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .feature:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .feature img, .card-img img { display: block; width: 100%; object-fit: cover; cursor: pointer; }
+  .feature img { aspect-ratio: 16 / 7; }
+  .feature-body { padding: 22px 26px 24px; }
+  .feature h3 { margin: 0 0 .6rem; font-size: 1.45rem; color: var(--heading); }
+  .feature p { font-size: .98rem; }
+  .card-img { padding: 0; overflow: hidden; }
+  .card-img img { aspect-ratio: 16 / 10; border-bottom: 1px solid var(--border); }
+  .card-body { padding: 18px 22px 20px; }
+  .card-body h3 { color: var(--heading); }
+  .cards-2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-mini { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cards-mini .card-body { padding: 14px 16px 16px; }
+  .cards-mini h3 { font-size: 1rem; margin-bottom: .4rem; }
+  .cards-mini p { font-size: .86rem; margin: 0; }
+  .cards-mini .eyebrow { font-size: .68rem; }
+
+  /* ---------- Posts: facts, galleries, equations ---------- */
+  .facts {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 0 0 2rem;
+  }
+  .facts div { background: var(--surface); padding: 12px 16px; font-size: .92rem; color: var(--heading); }
+  .facts span { display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 2px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 1.5rem 0 2rem; }
+  .gallery.g2 { grid-template-columns: repeat(2, 1fr); }
+  .gallery figure { margin: 0; }
+  .gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .gallery figcaption { font-size: .8rem; margin-top: .4rem; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .equation {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+    font-size: 1.12rem; text-align: center; color: var(--heading);
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; margin: 1rem 0 1.3rem; overflow-x: auto;
+  }
+
+  @media (max-width: 700px) {
+    .cards-2, .cards-mini { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .trio { grid-template-columns: 1fr; }
+    .feature img { aspect-ratio: 16 / 9; }
+  }
+  @media (min-width: 701px) and (max-width: 860px) { .cards-mini { grid-template-columns: repeat(2, 1fr); } }
 </style>

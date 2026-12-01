@@ -11,7 +11,7 @@ tags = [
 ]
 +++
 
-Hi! My name is **Matyáš Vobořil** and I am a student at the *Faculty of Mechanical Engineering, Brno University of Technology*, studying **Engineering Design**. Since secondary school, I have been focusing on mechanical engineering and 3D modelling, which has given me experience not only in an academic environment, but also from practical work in design and in testing laboratories.
+Hi! My name is **Matyáš Vobořil** and I am a student at the *Faculty of Mechanical Engineering, Brno University of Technology*, studying **Mechanical Engineering Design**. Since secondary school, I have been focusing on mechanical engineering and 3D modelling, which has given me experience not only in an academic environment, but also from practical work in design and in testing laboratories.
 
 I enjoy finding efficient solutions to technical problems, working in a team and constantly developing my skills. I spend my free time strength training, travelling, with music and on personal development, whether through reading, sport or experimenting with 3D printing.
 
