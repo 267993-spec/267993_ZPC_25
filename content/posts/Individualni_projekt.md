@@ -5,8 +5,6 @@ title = 'Self-Tuning Electric Ukulele'
 linkTitle = 'Self-Tuning Ukulele'
 kicker = 'Project 06 · Mechatronics · Individual project'
 lead = 'ELEUKO: an electric ukulele that plucks its own strings, measures their frequency and tunes itself with stepper motors.'
-menu = "main"
-weight = 25
 tags = [
     "Ukulele",
     "Mechatronics",

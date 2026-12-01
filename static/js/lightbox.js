@@ -41,6 +41,7 @@
     var lb = createLightbox();
     var imgs = document.querySelectorAll('main img');
     imgs.forEach(function(i){
+      if (i.closest('a') || i.classList.contains('no-lightbox')) return;
       i.style.cursor = 'zoom-in';
       i.addEventListener('click', function(){
         var src = i.getAttribute('data-large') || i.src;
